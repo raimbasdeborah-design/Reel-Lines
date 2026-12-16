@@ -1,0 +1,6 @@
+{
+  "name": "Reel Lines",
+  "description": "A fast-paced movie quote guessing game for solo cinephiles and party hosts, featuring a massive curated quote archive, genres, difficulty tiers, countdown timer, and multi-tier hints.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
