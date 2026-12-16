@@ -55,7 +55,7 @@ export function saveGameStats(
   return next;
 }
 
-const SEEN_QUOTES_KEY = 'reellines_seen_quotes_v2';
+const SEEN_QUOTES_KEY = 'reellines_seen_quotes_v3';
 
 export function loadSeenQuoteIds(): Set<string> {
   try {

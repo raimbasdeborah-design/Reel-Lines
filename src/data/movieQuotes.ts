@@ -1,42 +1,12 @@
-export type Genre =
-  | 'Action & Adventure'
-  | 'Sci-Fi & Fantasy'
-  | 'Comedy'
-  | 'Drama & Crime'
-  | 'Horror & Thriller'
-  | 'Animation & Family'
-  | 'Romance & Musical'
-  | '2025–2026 Hits';
+import { ALL_GENRES } from './quoteTypes.ts';
+import type { Genre, Difficulty, MovieQuote } from './quoteTypes.ts';
+import { CLASSIC_ERA_QUOTES } from './quotesClassicEra.ts';
 
-export type Difficulty = 'easy' | 'medium' | 'hard';
+export { ALL_GENRES };
+export type { Genre, Difficulty, MovieQuote };
 
-export interface MovieQuote {
-  id: string;
-  quote: string;
-  movie: string;
-  acceptedAnswers?: string[];
-  year: number;
-  genre: Genre;
-  difficulty: Difficulty;
-  character: string;
-  cast: string;
-  director: string;
-  clue: string;
-}
-
-export const ALL_GENRES: Genre[] = [
-  'Action & Adventure',
-  'Sci-Fi & Fantasy',
-  'Comedy',
-  'Drama & Crime',
-  'Horror & Thriller',
-  'Animation & Family',
-  'Romance & Musical',
-  '2025–2026 Hits',
-];
-
-export const MOVIE_QUOTES: MovieQuote[] = [
-  // ==================== ACTION & ADVENTURE (25) ====================
+const RECENT_ERA_QUOTES: MovieQuote[] = [
+  // ==================== ACTION & ADVENTURE ====================
   {
     id: 'act-1',
     quote: "It's not the plane. It's the pilot.",
@@ -266,18 +236,6 @@ export const MOVIE_QUOTES: MovieQuote[] = [
     cast: "Glen Powell, Daisy Edgar-Jones",
     director: "Lee Isaac Chung",
     clue: "A self-proclaimed tornado wrangler fires fireworks straight into a funnel cloud.",
-  },
-  {
-    id: 'act-19',
-    quote: "Pain tells you you're alive. What does that make me?",
-    movie: "Novocaine",
-    year: 2025,
-    genre: "Action & Adventure",
-    difficulty: "medium",
-    character: "Nathan Caine",
-    cast: "Jack Quaid, Amber Midthunder, Ray Nicholson",
-    director: "Dan Berk & Robert Olsen",
-    clue: "A mild-mannered bank assistant manager with congenital insensitivity to pain turns his rare condition into a superpower to rescue his crush.",
   },
   {
     id: 'act-20',
@@ -627,18 +585,6 @@ export const MOVIE_QUOTES: MovieQuote[] = [
     clue: "An adamantium-clawed mutant loses patience in a Honda Odyssey road trip.",
   },
   {
-    id: 'sci-22',
-    quote: "Every human being deserves a chance to see the sky.",
-    movie: "The Creator",
-    year: 2023,
-    genre: "Sci-Fi & Fantasy",
-    difficulty: "hard",
-    character: "Joshua",
-    cast: "John David Washington, Madeleine Yuna Voyles, Gemma Chan",
-    director: "Gareth Edwards",
-    clue: "An ex-special forces agent protects a synthetic child capable of ending a war between humans and AI.",
-  },
-  {
     id: 'sci-23',
     quote: "I don't cause commotions, I am one.",
     movie: "Wicked",
@@ -664,20 +610,8 @@ export const MOVIE_QUOTES: MovieQuote[] = [
     director: "Jon M. Chu",
     clue: "A charismatic ruler behind a giant mechanical head reveals the cynical secret of Emerald City politics.",
   },
-  {
-    id: 'sci-25',
-    quote: "There have been two moments in my life when I was happiest. First, the day I met Josh; second, the day I killed him.",
-    movie: "Companion",
-    year: 2025,
-    genre: "Sci-Fi & Fantasy",
-    difficulty: "medium",
-    character: "Iris",
-    cast: "Sophie Thatcher, Jack Quaid, Lukas Gage",
-    director: "Drew Hancock",
-    clue: "A weekend getaway at a secluded lakeside estate turns deadly when an artificial companion hacks her own settings.",
-  },
 
-  // ==================== COMEDY (25) ====================
+  // ==================== COMEDY ====================
   {
     id: 'com-1',
     quote: "I'm just Ken, anywhere else I'd be a ten.",
@@ -966,18 +900,6 @@ export const MOVIE_QUOTES: MovieQuote[] = [
     clue: "A pragmatic barbarian critiques the executioner's axe maintenance while her partner stalls for time.",
   },
   {
-    id: 'com-24',
-    quote: "You've got to keep your eyes on the prize—and if that fails, burn the prize.",
-    movie: "Bottoms",
-    year: 2023,
-    genre: "Comedy",
-    difficulty: "hard",
-    character: "Josie & PJ",
-    cast: "Rachel Sennott, Ayo Edebiri, Marshawn Lynch",
-    director: "Emma Seligman",
-    clue: "Two unpopular high school seniors start a chaotic self-defense fight club under the guise of empowerment.",
-  },
-  {
     id: 'com-25',
     quote: "Aunt Lucy always says you can take the bear out of the jungle, but you can't take the jungle out of the bear.",
     movie: "Paddington in Peru",
@@ -1260,18 +1182,6 @@ export const MOVIE_QUOTES: MovieQuote[] = [
     cast: "Adrien Brody, Felicity Jones, Guy Pearce",
     director: "Brady Corbet",
     clue: "A Hungarian-Jewish architect emigrates to post-war Pennsylvania and designs a monumental hillside institute.",
-  },
-  {
-    id: 'drm-23',
-    quote: "If I'm going down you're coming with me!",
-    movie: "Black Bag",
-    year: 2025,
-    genre: "Drama & Crime",
-    difficulty: "medium",
-    character: "Clarissa",
-    cast: "Michael Fassbender, Cate Blanchett, Marisa Abela, Regé-Jean Page",
-    director: "Steven Soderbergh",
-    clue: "A legendary British intelligence officer hosts a tense dinner party to unmask a mole—who might be his own wife.",
   },
   {
     id: 'drm-24',
@@ -1560,18 +1470,6 @@ export const MOVIE_QUOTES: MovieQuote[] = [
     clue: "After witnessing a patient's traumatic breakdown, a therapist is stalked by people wearing eerie grins.",
   },
   {
-    id: 'hor-22',
-    quote: "I believe the one true religion is control.",
-    movie: "Heretic",
-    year: 2024,
-    genre: "Horror & Thriller",
-    difficulty: "hard",
-    character: "Mr. Reed",
-    cast: "Hugh Grant, Sophie Thatcher, Chloe East",
-    director: "Scott Beck & Bryan Woods",
-    clue: "Two young missionaries step inside a charming recluse's rainy-day cottage and face a labyrinth of faith tests.",
-  },
-  {
     id: 'hor-23',
     quote: "There's never been one like me before. There's a reason I'm still standing.",
     movie: "Scream VI",
@@ -1583,18 +1481,6 @@ export const MOVIE_QUOTES: MovieQuote[] = [
     cast: "Melissa Barrera, Jenna Ortega, Courteney Cox",
     director: "Matt Bettinelli-Olpin & Tyler Gillett",
     clue: "The Core Four survivors move to New York City, only to face Ghostface in a crowded subway car and bodega.",
-  },
-  {
-    id: 'hor-24',
-    quote: "You're an emotional support robot that f*cks.",
-    movie: "Companion",
-    year: 2025,
-    genre: "Horror & Thriller",
-    difficulty: "medium",
-    character: "Josh",
-    cast: "Jack Quaid, Sophie Thatcher, Harvey Guillén",
-    director: "Drew Hancock",
-    clue: "A manipulative boyfriend tries to control his synthetic partner after a heist goes wrong in the woods.",
   },
   {
     id: 'hor-25',
@@ -1828,30 +1714,6 @@ export const MOVIE_QUOTES: MovieQuote[] = [
     cast: "Tom Hanks, Tim Allen, Tony Hale",
     director: "Andrew Stanton",
     clue: "Forky and a plastic utensil tie the knot before a swarm of malfunctioning Buzz units shakes up playtime.",
-  },
-  {
-    id: 'ani-18',
-    quote: "Trust is like a dam; it's going to leak sometimes but we just have to patch it up.",
-    movie: "Hoppers",
-    year: 2026,
-    genre: "Animation & Family",
-    difficulty: "medium",
-    character: "King George",
-    cast: "Piper Curda, Bobby Moynihan, Jon Hamm",
-    director: "Daniel Chong",
-    clue: "An animal lover transfers her mind into a robotic beaver to save a forest glade alongside woodland creatures.",
-  },
-  {
-    id: 'ani-19',
-    quote: "It's hard to be mad when you feel like you're part of something big.",
-    movie: "Hoppers",
-    year: 2026,
-    genre: "Animation & Family",
-    difficulty: "hard",
-    character: "Grandma Tanaka",
-    cast: "Piper Curda, Bobby Moynihan, Jon Hamm",
-    director: "Daniel Chong",
-    clue: "A wise grandmother inspires her granddaughter to protect a threatened pond ecosystem.",
   },
   {
     id: 'ani-20',
@@ -2114,18 +1976,6 @@ export const MOVIE_QUOTES: MovieQuote[] = [
     clue: "A chef and a cereal executive fall in love after a surreal car accident, told across nonlinear chapters.",
   },
   {
-    id: 'rom-16',
-    quote: "Love isn't a checklist, Lucy. You don't get to price it out like square footage.",
-    movie: "Materialists",
-    year: 2025,
-    genre: "Romance & Musical",
-    difficulty: "medium",
-    character: "John",
-    cast: "Dakota Johnson, Chris Evans, Pedro Pascal",
-    director: "Celine Song",
-    clue: "An elite New York matchmaker finds herself torn between a billionaire client and her struggling actor ex.",
-  },
-  {
     id: 'rom-17',
     quote: "Unfortunately, my only skill in life is hitting a ball with a racquet.",
     movie: "Challengers",
@@ -2149,68 +1999,6 @@ export const MOVIE_QUOTES: MovieQuote[] = [
     cast: "Fantasia Barrino, Taraji P. Henson, Danielle Brooks",
     director: "Blitz Bazawule",
     clue: "A blues singer helps Celie find her voice, independence, and joy in early 20th-century Georgia.",
-  },
-  {
-    id: 'rom-19',
-    quote: "You're not a ghost to me. You're the only thing that ever felt real.",
-    movie: "All of Us Strangers",
-    year: 2023,
-    genre: "Romance & Musical",
-    difficulty: "hard",
-    character: "Adam",
-    cast: "Andrew Scott, Paul Mescal, Claire Foy, Jamie Bell",
-    director: "Andrew Haigh",
-    clue: "A lonely London screenwriter begins a romance with his neighbor while revisiting his childhood home.",
-  },
-  {
-    id: 'rom-20',
-    quote: "This is not a tragedy. This is a second act.",
-    movie: "Bridget Jones: Mad About the Boy",
-    acceptedAnswers: ["Bridget Jones 4", "Mad About the Boy"],
-    year: 2025,
-    genre: "Romance & Musical",
-    difficulty: "medium",
-    character: "Bridget Jones",
-    cast: "Renée Zellweger, Hugh Grant, Chiwetel Ejiofor, Leo Woodall",
-    director: "Michael Morris",
-    clue: "A widowed Londoner returns to TV producing and cautiously re-enters the world of modern dating apps.",
-  },
-  {
-    id: 'rom-21',
-    quote: "I don't even go here!",
-    movie: "Mean Girls",
-    acceptedAnswers: ["Mean Girls 2024"],
-    year: 2024,
-    genre: "Romance & Musical",
-    difficulty: "easy",
-    character: "Damian",
-    cast: "Angourie Rice, Reneé Rapp, Auli'i Cravalho, Jaquel Spivey",
-    director: "Samantha Jayne & Arturo Perez Jr.",
-    clue: "A musical adaptation of North Shore High's Burn Book chaos featuring Reneé Rapp as Regina George.",
-  },
-  {
-    id: 'rom-22',
-    quote: "It's South London, mate—the best love stories start in a burrito shop.",
-    movie: "Rye Lane",
-    year: 2023,
-    genre: "Romance & Musical",
-    difficulty: "hard",
-    character: "Yas",
-    cast: "Vivian Oparah, David Jonsson",
-    director: "Raine Allen-Miller",
-    clue: "Two heartbroken twenty-somethings spend one vibrant day wandering Peckham galleries, markets, and canals.",
-  },
-  {
-    id: 'rom-23',
-    quote: "I didn't come back to New York to stay safe. I came back because you were here.",
-    movie: "Materialists",
-    year: 2025,
-    genre: "Romance & Musical",
-    difficulty: "hard",
-    character: "Harry",
-    cast: "Pedro Pascal, Dakota Johnson, Chris Evans",
-    director: "Celine Song",
-    clue: "A wealthy Manhattan bachelor courts a matchmaker who usually pairs everyone else.",
   },
   {
     id: 'rom-24',
@@ -2459,16 +2247,16 @@ export const MOVIE_QUOTES: MovieQuote[] = [
   },
   {
     id: 'new-18',
-    quote: "I now pronounce you husband and knife.",
-    movie: "Toy Story 5",
-    acceptedAnswers: ["Toy Story Five"],
-    year: 2026,
+    quote: "Maybe kindness is the real punk rock.",
+    movie: "Superman",
+    acceptedAnswers: ["Superman 2025"],
+    year: 2025,
     genre: "2025–2026 Hits",
     difficulty: "medium",
-    character: "Jessie",
-    cast: "Tom Hanks, Tim Allen, Tony Hale",
-    director: "Andrew Stanton",
-    clue: "Forky and a plastic knife tie the knot while Bonnie's toys confront an army of rogue Buzz units and smart tech.",
+    character: "Clark Kent",
+    cast: "David Corenswet, Rachel Brosnahan, Nicholas Hoult",
+    director: "James Gunn",
+    clue: "An idealistic reporter from Smallville defends old-fashioned decency in a cynical world.",
   },
   {
     id: 'new-19',
@@ -2485,15 +2273,16 @@ export const MOVIE_QUOTES: MovieQuote[] = [
   },
   {
     id: 'new-20',
-    quote: "You fight for what's right, you say what's on your mind, and you're not afraid of anything.",
-    movie: "Hoppers",
-    year: 2026,
+    quote: "We're going back to where they never left.",
+    movie: "Jurassic World Rebirth",
+    acceptedAnswers: ["Jurassic World 4"],
+    year: 2025,
     genre: "2025–2026 Hits",
-    difficulty: "medium",
-    character: "Grandma Tanaka",
-    cast: "Piper Curda, Bobby Moynihan, Jon Hamm",
-    director: "Daniel Chong",
-    clue: "A spirited student hops her consciousness into a beaver body to lead a woodland uprising.",
+    difficulty: "easy",
+    character: "Zora Bennett",
+    cast: "Scarlett Johansson, Mahershala Ali, Jonathan Bailey",
+    director: "Gareth Edwards",
+    clue: "A covert extraction team sails to an abandoned equatorial island to harvest DNA from three colossal prehistoric creatures.",
   },
   {
     id: 'new-21',
@@ -2559,6 +2348,12 @@ export const MOVIE_QUOTES: MovieQuote[] = [
     director: "Kevin Williamson",
     clue: "A familiar modulated voice torments Woodsboro's original survivor over the phone.",
   },
+];
+
+// Combined curated database of famous movies spanning 1990 through 2026
+export const MOVIE_QUOTES: MovieQuote[] = [
+  ...CLASSIC_ERA_QUOTES,
+  ...RECENT_ERA_QUOTES,
 ];
 
 // Normalize strings for forgiving answer comparison

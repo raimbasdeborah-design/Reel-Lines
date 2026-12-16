@@ -1,6 +1,6 @@
 # Reel Lines
 
-A fast-paced movie quote guessing game built for solo cinephiles, local party hosts, and online multiplayer rooms. Players identify recent films (2022–2026) from famous quotes against a 60-second countdown timer, using progressive 3-tier hints, streak multipliers, and real-time competition.
+A fast-paced movie quote guessing game built for solo cinephiles, local party hosts, and online multiplayer rooms. Players identify iconic films from the 1990s through 2026 from famous quotes against a 60-second countdown timer, using progressive 3-tier hints, streak multipliers, and real-time competition.
 
 ## Features
 
@@ -8,8 +8,8 @@ A fast-paced movie quote guessing game built for solo cinephiles, local party ho
   - **Solo Mode**: Choose between 4-option multiple choice or fuzzy type-in guessing with title autocomplete.
   - **Party Host Mode**: Host local pass-and-play or living-room games with up to **5 competing teams** and host-controlled point awards.
   - **Real-Time Online Multiplayer**: Create public or private rooms (`?room=CODE` invite links) powered by WebSockets, supporting both **Free-For-All** and **Group Battles** (up to 5 teams).
-- **200+ Curated Quotes Across 8 Genres**:
-  - Action & Adventure, Sci-Fi & Fantasy, Comedy, Drama & Crime, Horror & Thriller, Animation & Family, Romance & Musical, and 2025–2026 Hits.
+- **329 Curated Quotes Across 189 Top Movies (1990–2026)**:
+  - Features only famous blockbusters, award-winners, and iconic all-time classics from 1990 through 2026 across 8 genres: Action & Adventure, Sci-Fi & Fantasy, Comedy, Drama & Crime, Horror & Thriller, Animation & Family, Romance & Musical, and 2025–2026 Hits.
   - Multiple distinct quotes per movie with **non-repeating phrase tracking** across solo games and multiplayer rematches.
 - **60-Second Timer & Scoring System**:
   - 60-second countdown per round across Easy, Medium, Hard, and Mixed difficulties.
@@ -79,7 +79,9 @@ See `.env.example` for optional configuration variables when deploying:
 └── src/
     ├── App.tsx                # Main game state controller (Solo, Party, Multiplayer, Leaderboard)
     ├── data/
-    │   └── movieQuotes.ts     # 200-quote movie archive & non-repeating deck selector
+    │   ├── movieQuotes.ts     # 329-quote 1990–2026 movie archive & non-repeating deck selector
+    │   ├── quotesClassicEra.ts # Iconic 1990–2021 blockbuster & Oscar-winning movie quotes
+    │   └── quoteTypes.ts      # Shared genre, difficulty, and quote interfaces
     ├── types/
     │   ├── game.ts            # Scoring rules, timer constants, and round types
     │   └── multiplayer.ts     # Shared WebSocket room & leaderboard types
